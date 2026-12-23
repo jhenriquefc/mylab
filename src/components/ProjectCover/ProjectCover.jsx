@@ -1,10 +1,93 @@
-import { Activity, ArrowDownUp, Check, CircleGauge, Database, FileCode2, GitBranch, Layers3, LayoutDashboard, Network, Settings } from 'lucide-react';
+import { Activity, ArrowDownUp, ArrowRight, ArrowUpRight, Check, CircleGauge, Database, Droplets, FileCode2, GitBranch, Layers3, LayoutDashboard, Menu, Network, Search, Settings, ShoppingBag, Wrench, Zap } from 'lucide-react';
 import './ProjectCover.css';
 
-function ConceptCover({ image }) {
+const retailCategories = [
+  { icon: <Zap />, label: 'Elétrica' },
+  { icon: <Droplets />, label: 'Hidráulica' },
+  { icon: <Wrench />, label: 'Ferramentas' },
+];
+
+function CaseWindow({ children, className = '' }) {
   return (
-    <div className="cover-art cover-concept">
-      <img src={image} alt="" loading="lazy" decoding="async" />
+    <div className={`case-window ${className}`}>
+      <div className="case-window-chrome"><i /><i /><i /><span /></div>
+      {children}
+    </div>
+  );
+}
+
+function RetailCover() {
+  return (
+    <div className="cover-art cover-retail">
+      <span className="case-caption">CONCEITO DE INTERFACE · COMÉRCIO</span>
+      <CaseWindow className="retail-window">
+        <div className="retail-nav">
+          <strong className="retail-logo"><i /> casa<span>carvalho</span></strong>
+          <div><span>Materiais</span><span>Sobre</span></div>
+          <span className="retail-nav-contact">Fale conosco <ArrowUpRight /></span>
+        </div>
+        <div className="retail-hero">
+          <div className="retail-hero-copy">
+            <small>MATERIAIS PARA SUA OBRA</small>
+            <strong>O essencial<br />para construir<span>.</span></strong>
+            <p>Encontre materiais e fale com nossa equipe para o seu próximo projeto.</p>
+            <span className="retail-cta">Explorar categorias <ArrowRight /></span>
+          </div>
+          <div className="retail-key-visual">
+            <div className="retail-construction-grid" />
+            <div className="retail-graphic"><div className="retail-graphic-shape" /><div className="retail-graphic-hole" /></div>
+            <div className="retail-graphic-detail"><Zap /></div>
+          </div>
+        </div>
+        <div className="retail-categories">
+          {retailCategories.map(({icon,label}) => (
+            <div key={label}>{icon}<strong>{label}</strong><ArrowUpRight /></div>
+          ))}
+        </div>
+      </CaseWindow>
+    </div>
+  );
+}
+
+function GiftWordmark() {
+  return <strong className="gift-wordmark">Gift <i>Litoral</i></strong>;
+}
+
+function GiftArt() {
+  return <div className="gift-art"><i className="gift-art-light" /><i className="gift-loop gift-loop-main" /><i className="gift-loop gift-loop-second" /></div>;
+}
+
+function GiftCover() {
+  return (
+    <div className="cover-art cover-gift">
+      <span className="case-caption">CONCEITO DE INTERFACE · JOIAS</span>
+      <CaseWindow className="gift-window">
+        <div className="gift-nav">
+          <GiftWordmark />
+          <div><span>Coleções</span><span>Sobre</span></div>
+          <span className="gift-nav-tools"><Search /><ShoppingBag /></span>
+        </div>
+        <div className="gift-hero">
+          <div className="gift-hero-copy">
+            <small>JOIAS & PRESENTES</small>
+            <strong>Detalhes<br />que ficam.</strong>
+            <p>Descubra a beleza de presentear.</p>
+            <span className="gift-cta">Explore a coleção <ArrowRight /></span>
+          </div>
+          <GiftArt />
+        </div>
+        <div className="gift-bottomline"><span>Curadoria de joias</span><span>Presentes para celebrar</span></div>
+      </CaseWindow>
+      <div className="gift-device">
+        <div className="gift-device-chrome"><i /></div>
+        <div className="gift-device-nav"><GiftWordmark /><Menu /></div>
+        <GiftArt />
+        <div className="gift-device-copy">
+          <small>JOIAS & PRESENTES</small>
+          <strong>Detalhes<br />que ficam.</strong>
+          <span className="gift-cta">Conheça as coleções <ArrowRight /></span>
+        </div>
+      </div>
     </div>
   );
 }
@@ -87,8 +170,8 @@ function IntegrationCover() {
 }
 
 const covers = {
-  'casa-carvalho': { artwork: <ConceptCover image="/imagens/projetos/casa-carvalho-conceito.webp" />, title: 'Composição conceitual de comércio digital e logística para Casa Carvalho.' },
-  'gift-litoral': { artwork: <ConceptCover image="/imagens/projetos/gift-joias-conceito.webp" />, title: 'Composição conceitual para a experiência de compra e presente de uma joalheria.' },
+  'casa-carvalho': { artwork: <RetailCover />, title: 'Conceito de interface para Casa Carvalho, com navegação por categorias e contato comercial.' },
+  'gift-litoral': { artwork: <GiftCover />, title: 'Conceito de interface para Gift Litoral, com vitrine editorial de joias em desktop e celular.' },
   'sistemas-internos': { artwork: <DashboardCover />, title: 'Estudo visual de uma interface de gestão operacional com dados ilustrativos.' },
   'fluxos-integracao': { artwork: <IntegrationCover />, title: 'Representação ilustrativa de um fluxo de integração entre sistemas.' },
 };

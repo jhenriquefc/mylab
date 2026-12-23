@@ -2,8 +2,80 @@
 .cover-art { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; overflow:hidden; font-family:'Instrument Sans',Arial,sans-serif; transition:transform .75s cubic-bezier(.16,1,.3,1); isolation:isolate; }
 :is(.digital-card,.home-work-item):is(:hover,:focus-visible) .cover-art { transform:scale(1.035); }
 .cover-footnote { position:absolute; bottom:4.2%; left:5%; font-size:1.6cqw; letter-spacing:.04em; font-weight:550; opacity:.8; }
-.cover-concept { background: var(--soft); }
-.cover-concept img { display:block; width:100%; height:100%; object-fit:cover; object-position:center; transform:none!important; transition:none; }
+/* Case studies: redesigned interface concepts rendered as original mockups. */
+.case-caption { position:absolute; top:4%; left:5%; font-size:1.25cqw; letter-spacing:.14em; font-weight:650; }
+.case-window { position:absolute; overflow:hidden; border-radius:1.05cqw; border:1px solid #ffffff50; box-shadow:0 3cqw 6cqw #0510154d,0 .4cqw 1cqw #07191c40; }
+.case-window-chrome { display:flex; align-items:center; gap:.4cqw; height:2.65cqw; padding:0 1.15cqw; background:#f4f4f2; border-bottom:1px solid #dedfda; }
+.case-window-chrome i { width:.62cqw; height:.62cqw; background:#b9bdba; border-radius:50%; }
+.case-window-chrome span { width:26%; height:.85cqw; background:#dce0dd; border-radius:1cqw; position:absolute; left:37%; }
+
+/* Casa Carvalho: a practical, graphic retail interface with technical visual language. */
+.cover-retail { background:radial-gradient(ellipse at 75% 10%,#6f4039 0%,#3c292a 47%,#242329 100%); color:#ebd5ca; }
+.cover-retail::before { content:""; position:absolute; width:68%; height:120%; top:-38%; right:-20%; border-radius:50%; border:1px solid #cda29c55; box-shadow:0 0 0 6cqw #cda29c0a,0 0 0 12cqw #cda29c08; transform:rotate(-18deg); }
+.retail-window { width:82%; top:10.5%; left:9%; color:#252827; background:#f6f3ee; }
+.retail-nav { height:5.6cqw; display:flex; align-items:center; justify-content:space-between; gap:1cqw; padding:0 2.3cqw; }
+.retail-logo { display:flex; align-items:center; gap:.35cqw; white-space:nowrap; font-size:2cqw; font-weight:750; letter-spacing:-.07em; line-height:1; }
+.retail-logo > span { font-weight:490; }
+.retail-logo i { display:block; width:2.25cqw; height:2.25cqw; border-radius:.26cqw; background:#c4462c; position:relative; margin-right:.3cqw; }
+.retail-logo i::before { content:""; position:absolute; inset:.5cqw; border:1px solid #fff7e8; border-top-width:.4cqw; }
+.retail-nav > div { display:flex; align-items:center; gap:1.8cqw; font-size:1.2cqw; font-weight:550; }
+.retail-nav-contact { display:flex; align-items:center; justify-content:center; gap:.55cqw; white-space:nowrap; height:2.7cqw; padding:0 1.05cqw; font-size:1.15cqw; font-weight:650; background:#292e2d; color:#fff9ed; border-radius:.4cqw; }
+.retail-nav-contact svg,.retail-cta svg { width:1.3cqw; height:1.3cqw; }
+.retail-hero { min-height:27cqw; margin:0 1.35cqw; display:grid; grid-template-columns:1.03fr .97fr; background:#edede5; overflow:hidden; }
+.retail-hero-copy { display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding:3cqw 0 3cqw 2.75cqw; z-index:1; }
+.retail-hero-copy small { font-size:1.12cqw; font-weight:700; color:#b8452e; letter-spacing:.09em; margin-bottom:.9cqw; }
+.retail-hero-copy > strong { font-family:Geist,Arial,sans-serif; font-size:4.6cqw; line-height:.99; letter-spacing:-.085em; font-weight:710; color:#292e2d; }
+.retail-hero-copy > strong > span { color:#bd482e; }
+.retail-hero-copy p { font-size:1.38cqw; max-width:22cqw; line-height:1.45; color:#666c67; margin:1.25cqw 0 1.55cqw; }
+.retail-cta { display:inline-flex; align-items:center; justify-content:center; font-size:1.2cqw; font-weight:650; gap:.8cqw; background:#bf462d; color:#fff; padding:.8cqw 1.15cqw; border-radius:.35cqw; white-space:nowrap; }
+.retail-key-visual { position:relative; display:grid; place-items:center; overflow:hidden; background:#d9d7ce; min-width:0; }
+.retail-construction-grid { position:absolute; inset:0; background:linear-gradient(#5e625f20 1px,transparent 1px),linear-gradient(90deg,#5e625f20 1px,transparent 1px); background-size:3.5cqw 3.5cqw; mask-image:radial-gradient(ellipse,#000 15%,transparent 90%); }
+.retail-graphic { position:relative; width:22cqw; height:22cqw; display:grid; place-items:center; transform:rotate(-15deg); }
+.retail-graphic-shape { width:89%; height:89%; border-radius:2.1cqw; background:linear-gradient(135deg,#ed7253,#c64a30 58%,#a63823); box-shadow:1.9cqw 1.9cqw #923520,3cqw 3.5cqw 3.6cqw #62504455,inset 0 0 0 1px #f6a18a; transform:rotate(45deg) scale(.77); }
+.retail-graphic-hole { position:absolute; width:43%; height:43%; border-radius:50%; border:3.2cqw solid #ece9df; box-shadow:inset .5cqw .55cqw .9cqw #3b3c3b4d,.6cqw .8cqw #82402d77; background:#424744; }
+.retail-graphic-detail { position:absolute; bottom:2.3cqw; right:2.6cqw; width:5.8cqw; height:5.8cqw; display:grid; place-items:center; color:#df6c51; background:#303632; border:1px solid #f3e8d9; box-shadow:0 1.2cqw 1.5cqw #2724203b; border-radius:1.4cqw; transform:rotate(-6deg); }
+.retail-graphic-detail svg { width:3.2cqw; height:3.2cqw; stroke-width:1.5; }
+.retail-categories { display:grid; grid-template-columns:repeat(3,1fr); gap:.75cqw; padding:1.35cqw; }
+.retail-categories > div { display:flex; align-items:center; gap:.6cqw; padding:1.25cqw 1cqw; border:1px solid #dedbd3; background:#fffdf8; min-width:0; }
+.retail-categories strong { font-size:1.4cqw; font-weight:650; color:#393d3a; }
+.retail-categories svg { width:1.9cqw; height:1.9cqw; color:#be4f34; stroke-width:1.6; flex-shrink:0; }
+.retail-categories svg:last-child { width:1.35cqw; height:1.35cqw; margin-left:auto; color:#646761; }
+
+/* Gift Litoral: a coastal-inspired luxury storefront concept, desktop and mobile. */
+.cover-gift { background:radial-gradient(ellipse at 10% 8%,#e0e2d7,#c2d1c9 53%,#86a9a0 100%); color:#274b47; }
+.cover-gift::before { content:""; position:absolute; width:85%; aspect-ratio:1; top:-52%; right:-41%; border-radius:50%; border:1px solid #f9faf28a; box-shadow:0 0 0 3.5cqw #f0f5df34,0 0 0 8cqw #f0f5df29; }
+.gift-window { width:76%; left:6%; top:17%; transform:rotate(-2deg); color:#2f4640; background:#f8f4eb; }
+.gift-window .case-window-chrome { background:#dfe6dc; border-color:#c6d1c6; }
+.gift-nav { height:5.7cqw; display:flex; justify-content:space-between; align-items:center; gap:1cqw; padding:0 2.1cqw; }
+.gift-wordmark { font-family:Georgia,serif; font-size:2.2cqw; color:#234c45; font-weight:530; letter-spacing:-.065em; white-space:nowrap; }
+.gift-wordmark i { font-weight:400; color:#637e6b; }
+.gift-nav > div { display:flex; gap:1.5cqw; font-size:1.15cqw; font-weight:550; }
+.gift-nav-tools { display:flex; gap:.8cqw; }
+.gift-nav-tools svg,.gift-device-nav svg { width:1.6cqw; height:1.6cqw; stroke-width:1.5; }
+.gift-hero { display:grid; grid-template-columns:1fr 1fr; min-height:24cqw; border-top:1px solid #e3dece; }
+.gift-hero-copy { display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding:2.5cqw 1.9cqw 2.5cqw 2.2cqw; }
+.gift-hero-copy small,.gift-device-copy small { font-size:.97cqw; color:#74795e; letter-spacing:.13em; font-weight:700; margin-bottom:1cqw; }
+.gift-hero-copy > strong,.gift-device-copy > strong { font-family:Georgia,serif; font-size:4.3cqw; line-height:.97; font-weight:400; letter-spacing:-.065em; color:#295148; }
+.gift-hero-copy p { margin:1cqw 0 1.45cqw; font-size:1.25cqw; color:#6e766c; line-height:1.4; }
+.gift-cta { display:inline-flex; align-items:center; justify-content:center; gap:.65cqw; font-size:1.03cqw; font-weight:650; white-space:nowrap; padding:.8cqw 1cqw; border:1px solid #8e9c80; background:#f8f4eb; color:#2b5144; }
+.gift-cta svg { width:1.3cqw; height:1.3cqw; }
+.gift-art { position:relative; display:grid; place-items:center; overflow:hidden; isolation:isolate; background:radial-gradient(ellipse at 25% 15%,#a7b9a1,#4c786b 38%,#224f49 75%); }
+.gift-art-light { position:absolute; width:120%; height:55%; top:-26%; border-radius:50%; transform:rotate(-28deg); border:1px solid #ead8b06b; box-shadow:0 1.2cqw 3.2cqw #c9ca9e4f; background:#e8d9b615; }
+.gift-loop { position:absolute; display:block; width:63%; aspect-ratio:1.3; border-radius:50%; border:1.25cqw solid #dabd84; box-shadow:inset .2cqw .22cqw .28cqw #815321,inset -.2cqw -.2cqw .35cqw #faf0cb, .3cqw .5cqw .5cqw #0b292566,0 0 .2cqw #fbdf9d; }
+.gift-loop-main { transform:rotate(-36deg) scaleY(.77); }
+.gift-loop-second { width:50%; transform:translate(28%,25%) rotate(36deg) scaleY(.72); border-width:.82cqw; border-color:#cfaf70; }
+.gift-bottomline { display:flex; justify-content:space-between; align-items:center; border-top:1px solid #deded0; gap:1cqw; padding:1.25cqw 2.1cqw; font-size:1cqw; color:#6f7f70; }
+.gift-device { position:absolute; width:24%; right:8%; top:20%; padding:.65cqw; border-radius:2.15cqw; background:#203a36; border:1px solid #b6c0aa; box-shadow:1.1cqw 2.7cqw 4cqw #193a344f; transform:rotate(5deg); overflow:hidden; }
+.gift-device-chrome { height:1.5cqw; background:#f8f4eb; display:grid; place-items:center; border-radius:1.5cqw 1.5cqw 0 0; }
+.gift-device-chrome i { width:5cqw; height:.46cqw; border-radius:.5cqw; background:#2c3c38; }
+.gift-device-nav { height:3.7cqw; display:flex; align-items:center; justify-content:space-between; padding:0 1.05cqw; background:#f8f4eb; color:#355b4e; }
+.gift-device-nav .gift-wordmark { font-size:1.75cqw; }
+.gift-device > .gift-art { height:14cqw; }
+.gift-device > .gift-art .gift-loop { border-width:.75cqw; }
+.gift-device-copy { display:flex; flex-direction:column; align-items:flex-start; background:#f8f4eb; padding:1.5cqw 1.3cqw 2cqw; border-radius:0 0 1.5cqw 1.5cqw; }
+.gift-device-copy small { font-size:.76cqw; margin-bottom:.7cqw; }
+.gift-device-copy > strong { font-size:3cqw; }
+.gift-device-copy .gift-cta { font-size:.92cqw; margin-top:1.25cqw; padding:.6cqw .7cqw; gap:.3cqw; }
 
 /* Dashboard study: a crisp editorial UI composition with illustrative data. */
 .cover-dashboard { background:linear-gradient(140deg,#dbe5e4,#b8cccc); color:#426164; }
