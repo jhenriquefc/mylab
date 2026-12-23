@@ -47,6 +47,8 @@ export default function About() {
             </p>
           </div>
 
+          <a className="site-button btn-secondary about-resume" href="/Curriculo Jose Carvalho - 2026.pdf" download>Baixar currículo</a>
+
           <div className="tech-dna-section">
             <h4 className="section-subtitle">Principais frentes</h4>
             <div className="dna-grid">

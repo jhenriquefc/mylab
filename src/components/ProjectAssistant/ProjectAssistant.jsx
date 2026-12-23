@@ -64,9 +64,8 @@ function NexoBotAvatar({ small = false, large = false, active = false, state = "
       className={`nexo-bot nexo-bot--${state} ${small ? "nexo-bot--small" : ""} ${large ? "nexo-bot--large" : ""} ${active ? "is-active" : ""}`}
       aria-hidden="true"
     >
-      <img className="nexo-bot-portrait" src="/imagens/nexo/nexo-avatar-v1.webp" width="192" height="192" alt="" decoding="async" />
-      <span className="nexo-bot-scan" />
-      <span className="nexo-bot-status" />
+      <i className="nexo-antenna" />
+      <span className="nexo-head"><b /><b /></span>
     </span>
   );
 }
@@ -1164,7 +1163,7 @@ export default function ProjectAssistant({ openRequest = 0 }) {
               <NexoBotAvatar active={agentState !== "idle"} state={agentState} />
               <div>
                 <strong>{provider === "local" ? "Nexo Core" : "Nexo"}</strong>
-                <span role="status"><i /> {voiceConversationActive || voiceNeedsResume ? voiceStatus : isLoading ? "Pensando na sua ideia" : provider === "local" ? "Sessão privada" : "Seu parceiro de ideias"}</span>
+                <span role="status"><i /> {voiceConversationActive || voiceNeedsResume ? voiceStatus : isLoading ? "Pensando na sua ideia" : provider === "local" ? "Sessão privada" : "Assistente do Núcleo Digital"}</span>
               </div>
             </div>
             <div className="assistant-header-actions">
@@ -1217,22 +1216,27 @@ export default function ProjectAssistant({ openRequest = 0 }) {
           <div className="assistant-messages" aria-live="polite">
             {messages.length === 1 && messages[0].id === "welcome" && (
               <div className="assistant-welcome">
-                <img src="/imagens/nexo/nexo-personagem-v1.webp" alt="Nexo acena para dar boas-vindas." width="320" height="350" decoding="async" />
-                <div><span>Do Núcleo Digital, para suas ideias.</span><strong>Oi, eu sou o Nexo.</strong></div>
+                <div className="assistant-mascot-stage"><NexoBotAvatar large state="idle" /></div>
+                <strong>Vamos criar algo?</strong>
+                <p>Me conte sua ideia. Eu ajudo você a encontrar o próximo passo.</p>
               </div>
             )}
-            {messages.map((message) => (
-              <div key={message.id} className={`assistant-message-row assistant-message-row--${message.role}`}>
+            {messages.map((message) => {
+              const isWelcome = messages.length === 1 && message.id === "welcome";
+              return (
+              <div key={message.id} className={`assistant-message-row assistant-message-row--${message.role}${isWelcome ? " assistant-message-row--welcome" : ""}`}>
+                {message.role === "assistant" && !isWelcome && <NexoBotAvatar small state="idle" />}
                 <div className="assistant-message-content">
-                  <div className="assistant-message">{message.content}</div>
-                  {message.role === "assistant" && canSpeak && (
+                  {!isWelcome && <div className="assistant-message">{message.content}</div>}
+                  {!isWelcome && message.role === "assistant" && canSpeak && (
                     <button
                       type="button"
                       className={`assistant-speak-message ${speakingId === message.id || preparingVoiceId === message.id ? "is-active" : ""}`}
                       onClick={() => handleSpeakMessage(message.content, message.id)}
                       aria-label={speakingId === message.id || preparingVoiceId === message.id ? "Parar leitura" : "Ouvir resposta"}
                     >
-                      {speakingId === message.id || preparingVoiceId === message.id ? <VolumeX size={14} /> : <Volume2 size={14} />}
+                      {speakingId === message.id || preparingVoiceId === message.id ? <VolumeX size={13} /> : <Volume2 size={13} />}
+                      <span>{speakingId === message.id || preparingVoiceId === message.id ? "Parar leitura" : "Ouvir resposta"}</span>
                     </button>
                   )}
                   {!voiceConversationActive && message.options?.length > 0 && message.id === messages.at(-1)?.id && !isLoading && (
@@ -1246,7 +1250,8 @@ export default function ProjectAssistant({ openRequest = 0 }) {
                   )}
                 </div>
               </div>
-            ))}
+              );
+            })}
 
             {isLoading && (
               <div className="assistant-message-row assistant-message-row--assistant">
@@ -1319,7 +1324,9 @@ export default function ProjectAssistant({ openRequest = 0 }) {
         aria-expanded={isOpen}
         aria-label={isOpen ? "Fechar Nexo" : "Conversar com o Nexo"}
       >
-        {isOpen ? <X size={22} /> : <NexoBotAvatar large state="idle" />}
+        <NexoBotAvatar large state="idle" />
+        <span className="assistant-launch-copy"><strong>Nexo</strong><small>Seu parceiro de ideias</small></span>
+        {isOpen ? <X size={15} /> : <ArrowUpRight size={15} />}
       </button>
     </div>
   );

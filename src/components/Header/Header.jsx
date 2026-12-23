@@ -1,54 +1,40 @@
-import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
-import { Link, NavLink } from "react-router-dom";
-import BrandNucleusIcon from "../BrandNucleusIcon";
-import "./Header.css";
+import { useEffect, useState } from 'react';
+import { Menu, X, Moon, Sun } from 'lucide-react';
+import { Link, NavLink } from 'react-router-dom';
+import BrandNucleusIcon from '../BrandNucleusIcon';
+import './Header.css';
 
-export default function Header() {
+export default function Header({ theme, onToggleTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
-
   useEffect(() => {
     if (!menuOpen) return undefined;
-    const closeOnEscape = (event) => {
-      if (event.key === "Escape") setMenuOpen(false);
-    };
-    window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
+    const closeOnEscape = (event) => { if (event.key === 'Escape') setMenuOpen(false); };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
   }, [menuOpen]);
-
+  const dark = theme === 'dark';
+  const closeMenu = () => setMenuOpen(false);
   return (
-    <header className={`header ${menuOpen ? "is-menu-open" : ""}`}>
-      <div className="grid-bg"></div>
-
+    <header className="header">
       <div className="header-content">
-        <Link to="/" className="logo-link" aria-label="Voltar para a home" onClick={() => setMenuOpen(false)}>
-          <div className="logo">
-            <span className="logo-mark" aria-hidden="true">
-              <BrandNucleusIcon />
-            </span>
-            <span className="logo-text"><span>Núcleo</span>{" "}<span className="logo-text-digital">Digital</span></span>
-            <span className="logo-badge">// portfolio</span>
-          </div>
+        <Link to="/" className="logo-link" aria-label="Núcleo Digital, início" onClick={closeMenu}>
+          <BrandNucleusIcon />
+          <span className="logo-text">núcleo <span>digital</span></span>
         </Link>
-
-        <button
-          className="menu-toggle"
-          type="button"
-          aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
-          aria-expanded={menuOpen}
-          aria-controls="primary-navigation"
-          onClick={() => setMenuOpen((current) => !current)}
-          title={menuOpen ? "Fechar menu" : "Abrir menu"}
-        >
-          {menuOpen ? <X size={21} /> : <Menu size={21} />}
-        </button>
-
-        <nav id="primary-navigation" className={`menu ${menuOpen ? "is-open" : ""}`} aria-label="Navegação principal">
-          <NavLink to="/" end onClick={() => setMenuOpen(false)}>Home</NavLink>
-          <NavLink to="/projetos" onClick={() => setMenuOpen(false)}>Projetos</NavLink>
-          <NavLink to="/sobre" onClick={() => setMenuOpen(false)}>Sobre</NavLink>
-          <NavLink to="/contato" onClick={() => setMenuOpen(false)}>Contato</NavLink>
+        <nav id="primary-navigation" className={`menu ${menuOpen ? 'is-open' : ''}`} aria-label="Navegação principal">
+          <NavLink to="/" end onClick={closeMenu}>Home</NavLink>
+          <NavLink to="/projetos" onClick={closeMenu}>Projetos</NavLink>
+          <NavLink to="/sobre" onClick={closeMenu}>Sobre</NavLink>
+          <NavLink to="/contato" onClick={closeMenu}>Contato</NavLink>
         </nav>
+        <div className="header-actions">
+          <button className="theme-toggle" type="button" onClick={onToggleTheme} aria-label={dark ? 'Ativar modo claro' : 'Ativar modo escuro'}>
+            {dark ? <Sun size={16} /> : <Moon size={16} />}{dark ? 'Claro' : 'Escuro'}
+          </button>
+          <button className="menu-toggle" type="button" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => setMenuOpen(value => !value)}>
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
       </div>
     </header>
   );

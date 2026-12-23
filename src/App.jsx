@@ -1,14 +1,14 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useState } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 // Componentes Globais
 import Header from "./components/Header/Header";
 import Footer from "./components/Footer/Footer";
-import FundoCircuito from "./components/FundoCircuito"; 
+
 import ScrollToTop from "./components/ScrollToTop";
 import ScrollReveal from "./components/ScrollReveal";
 
-import Home from "./pages/Home"; 
+import Home from "./pages/Home";
 
 const ContactPage = lazy(() => import("./pages/ContactPage"));
 const About = lazy(() => import("./pages/About"));
@@ -55,18 +55,23 @@ function DeferredAssistant() {
 }
 
 function App() {
+  const [theme, setTheme] = useState(() => localStorage.getItem("nucleo-theme") === "light" ? "light" : "dark");
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("nucleo-theme", theme);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#171a1c' : '#f6f5f0');
+  }, [theme]);
   return (
     <Router>
       <ScrollToTop />
       <ScrollReveal />
-      
+
       <div className="App">
-        <FundoCircuito />
-        <Header />
+        <Header theme={theme} onToggleTheme={() => setTheme(current => current === "dark" ? "light" : "dark")} />
 
         <Suspense fallback={<RouteFallback />}>
           <Routes>
-            <Route path="/" element={<Home />} />
+            <Route path="/" element={<Home theme={theme} />} />
             <Route path="/contato" element={<ContactPage />} />
             <Route path="/sobre" element={<About />} />
             <Route path="/projetos" element={<Projects />} />

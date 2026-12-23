@@ -1,33 +1,6 @@
-.site-button {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 48px;
-  padding: 14px 30px;
-  border: 1px solid transparent;
-  border-radius: 0;
-  font-family: "Fira Code", monospace;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.5;
-  letter-spacing: 0;
-  text-align: center;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
-}
-
-.site-button svg { flex: 0 0 auto; width: 18px; height: 18px; }
-.site-button:focus-visible { outline: 2px solid var(--brand-mint); outline-offset: 4px; }
-.site-button.btn-primary { background: rgba(var(--brand-mint-rgb), 0.05); border-color: var(--brand-mint); color: var(--brand-mint); box-shadow: 0 0 15px rgba(var(--brand-mint-rgb), 0.1); }
-.site-button.btn-primary:hover { background: var(--brand-mint); color: #020617; box-shadow: 0 0 20px rgba(var(--brand-mint-rgb), 0.2); transform: translateY(-2px); }
-.site-button.btn-secondary { background: transparent; border-color: rgba(148, 163, 184, 0.3); color: #cbd5e1; }
-.site-button.btn-secondary:hover { background: rgba(255, 255, 255, 0.05); border-color: var(--brand-cyan); color: var(--brand-cyan); transform: translateY(-2px); }
-.site-button.btn-tertiary { background: transparent; color: #64748b; }
-.site-button.btn-tertiary:hover { color: #fff; }
-@media (prefers-reduced-motion: reduce) {
-  .site-button { transition: none; }
-  .site-button:hover { transform: none; }
-}
+.site-button { display:inline-flex; align-items:center; justify-content:center; gap:14px; padding:13px 17px; min-height:44px; border:1px solid var(--line); background:transparent; color:var(--ink); border-radius:5px; font-size:14px; font-weight:600; line-height:1.2; transition:transform .25s cubic-bezier(.2,.75,.25,1.4),background .2s; }
+.site-button:hover { transform:translateY(-2px); background:var(--soft); }
+.site-button.btn-primary { background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+.site-button.btn-primary:hover { background:color-mix(in srgb,var(--accent) 86%,var(--ink)); }
+.site-button.btn-tertiary { border:0; color:var(--muted); }
+@media(prefers-reduced-motion:reduce) { .site-button{transition:none}.site-button:hover{transform:none} }

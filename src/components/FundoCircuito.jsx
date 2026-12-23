@@ -1,143 +1,111 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef } from 'react';
 
-export default function FundoCircuito() {
-  const canvasRef = useRef();
+function circle(ctx, x, y, radius, color, alpha, lineWidth = 1, dash = []) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.strokeStyle = color;
+  ctx.lineWidth = lineWidth;
+  ctx.setLineDash(dash);
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.restore();
+}
 
+function gear(ctx, x, y, radius, teeth, angle, colors) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle);
+  ctx.strokeStyle = colors.line;
+  ctx.lineWidth = 1.2;
+  ctx.globalAlpha = 0.57;
+  const pitch = Math.PI * 2 / teeth;
+  const root = radius * 0.84;
+  const points = [[0, root], [.16, root], [.28, radius], [.65, radius], [.8, root], [1, root]];
+  ctx.beginPath();
+  for (let i = 0; i < teeth; i++) {
+    points.forEach(([offset, distance], j) => {
+      const theta = (i + offset) * pitch;
+      const px = Math.cos(theta) * distance;
+      const py = Math.sin(theta) * distance;
+      if (i === 0 && j === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    });
+  }
+  ctx.closePath();
+  ctx.stroke();
+  circle(ctx, 0, 0, radius * .72, colors.line, .55, 1);
+  circle(ctx, 0, 0, radius * .66, colors.line, .22, .8);
+  circle(ctx, 0, 0, radius * .245, colors.line, .64, 1.1);
+  circle(ctx, 0, 0, radius * .175, colors.line, .46, .85);
+  ctx.globalAlpha = .43;
+  for (let i = 0; i < 6; i++) {
+    const a = i * Math.PI / 3;
+    const outer = radius * .60, inner = radius * .29;
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(a - .09) * inner, Math.sin(a - .09) * inner);
+    ctx.lineTo(Math.cos(a - .19) * outer, Math.sin(a - .19) * outer);
+    ctx.moveTo(Math.cos(a + .09) * inner, Math.sin(a + .09) * inner);
+    ctx.lineTo(Math.cos(a + .19) * outer, Math.sin(a + .19) * outer);
+    ctx.stroke();
+    circle(ctx, Math.cos(a + Math.PI / 6) * radius * .48, Math.sin(a + Math.PI / 6) * radius * .48, radius * .022, colors.line, .52, .75);
+  }
+  ctx.restore();
+  circle(ctx, x, y, radius * .895, colors.accent, .2, .8, [2, 5]);
+  ctx.save();
+  ctx.strokeStyle = colors.accent;
+  ctx.globalAlpha = .4;
+  ctx.beginPath(); ctx.moveTo(x - 4, y); ctx.lineTo(x + 4, y); ctx.moveTo(x, y - 4); ctx.lineTo(x, y + 4); ctx.stroke();
+  ctx.restore();
+}
+
+export default function FundoCircuito({ theme, paused }) {
+  const canvasRef = useRef(null);
+  const angleRef = useRef(.12);
   useEffect(() => {
     const canvas = canvasRef.current;
-    const ctx = canvas.getContext("2d");
-    let W = window.innerWidth;
-    let H = window.innerHeight;
-
-    canvas.width = W;
-    canvas.height = H;
-
-    const palette = getComputedStyle(document.documentElement);
-    const mint = palette.getPropertyValue("--brand-mint-rgb").trim();
-    const cyan = palette.getPropertyValue("--brand-cyan-rgb").trim();
-
-    // V2.1: Opacidade reduzida drasticamente (0.05 - 0.07) para virar marca d'água
-    const gears = [
-      { x: W * 0.1, y: H * 0.1, radius: 150, teeth: 16, speed: 0.002, angle: 0, color: `rgba(${mint}, 0.07)` },
-      { x: W * 0.9, y: H * 0.2, radius: 250, teeth: 24, speed: -0.0015, angle: 0.5, color: `rgba(${cyan}, 0.05)` },
-      { x: W * 0.8, y: H * 0.9, radius: 180, teeth: 20, speed: 0.003, angle: 0, color: `rgba(${mint}, 0.07)` },
-      { x: W * 0.15, y: H * 0.85, radius: 220, teeth: 22, speed: -0.001, angle: 1, color: `rgba(${cyan}, 0.05)` },
-      // Engrenagem central (fundo muito sutil)
-      { x: W * 0.5, y: H * 0.5, radius: 400, teeth: 36, speed: 0.0008, angle: 0, color: "rgba(255, 255, 255, 0.02)" },
-    ];
-
-    function drawGear(x, y, radius, teeth, angle, color) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(angle);
-      
-      const innerRadius = radius * 0.85;
-      const holeRadius = radius * 0.4;
-      
-      // Linhas finas e elegantes
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 1; 
-      ctx.lineJoin = "round";
-      
-      // 1. DESENHO DOS DENTES
+    const ctx = canvas?.getContext('2d');
+    if (!ctx) return undefined;
+    let width = 0, height = 0, ratio = 1, frame = 0, last = 0;
+    const css = getComputedStyle(canvas);
+    const colors = { grid: css.getPropertyValue('--grid').trim(), line: css.getPropertyValue('--graphic').trim(), accent: css.getPropertyValue('--accent').trim() };
+    function draw() {
+      if (!width || !height) return;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+      const d = Math.min(width, height), mobile = width < 650;
+      const large = Math.min(d * (mobile ? .37 : .44), 390), small = large * .66;
+      const x1 = width * (mobile ? .88 : .79), y1 = height * (mobile ? .65 : .43);
+      const distance = (large + small) * .92;
+      const x2 = x1 + distance * Math.cos(2.38), y2 = y1 + distance * Math.sin(2.38);
+      ctx.save(); ctx.strokeStyle = colors.grid; ctx.globalAlpha = .47; ctx.lineWidth = .75;
+      const step = Math.max(40, d / 8.8);
       ctx.beginPath();
-      for (let i = 0; i < teeth; i++) {
-        const a0 = (i / teeth) * Math.PI * 2;
-        const a1 = ((i + 0.2) / teeth) * Math.PI * 2;
-        const a2 = ((i + 0.5) / teeth) * Math.PI * 2;
-        const a3 = ((i + 0.7) / teeth) * Math.PI * 2;
-
-        if (i === 0) ctx.moveTo(Math.cos(a0) * innerRadius, Math.sin(a0) * innerRadius);
-        else ctx.lineTo(Math.cos(a0) * innerRadius, Math.sin(a0) * innerRadius);
-
-        ctx.lineTo(Math.cos(a1) * radius, Math.sin(a1) * radius);
-        ctx.lineTo(Math.cos(a2) * radius, Math.sin(a2) * radius);
-        ctx.lineTo(Math.cos(a3) * innerRadius, Math.sin(a3) * innerRadius);
-      }
-      ctx.closePath();
-      ctx.stroke();
-
-      // 2. EIXO CENTRAL (Círculo interno)
-      ctx.beginPath();
-      ctx.arc(0, 0, holeRadius, 0, Math.PI * 2);
-      ctx.stroke();
-
-      // 3. RAIOS DE SUSTENTAÇÃO
-      ctx.beginPath();
-      for (let i = 0; i < 5; i++) {
-        const a = (i / 5) * Math.PI * 2;
-        ctx.moveTo(Math.cos(a) * holeRadius, Math.sin(a) * holeRadius);
-        ctx.lineTo(Math.cos(a) * innerRadius, Math.sin(a) * innerRadius);
-      }
-      ctx.stroke();
-
-      // 4. Linha Guia Tracejada (Muito fina e sutil)
-      ctx.beginPath();
-      ctx.setLineDash([4, 8]); 
-      ctx.lineWidth = 0.5; // Metade da espessura para não poluir
-      ctx.arc(0, 0, radius * 0.92, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.setLineDash([]); 
-
-      // 5. Mira/Eixo Central (Crosshair)
-      ctx.beginPath();
-      ctx.lineWidth = 1;
-      const crossSize = holeRadius * 0.4;
-      ctx.moveTo(-crossSize, 0);
-      ctx.lineTo(crossSize, 0);
-      ctx.moveTo(0, -crossSize);
-      ctx.lineTo(0, crossSize);
-      ctx.stroke();
-
-      ctx.restore();
+      for (let x = width % step / 2; x < width; x += step) { ctx.moveTo(x, 0); ctx.lineTo(x, height); }
+      for (let y = height % step / 2; y < height; y += step) { ctx.moveTo(0, y); ctx.lineTo(width, y); }
+      ctx.stroke(); ctx.restore();
+      circle(ctx, x1, y1, large * 1.23, colors.line, .14, .75, [2, 8]);
+      circle(ctx, x2, y2, small * 1.2, colors.line, .17, .7, [2, 7]);
+      gear(ctx, x1, y1, large, 20, angleRef.current, colors);
+      gear(ctx, x2, y2, small, 13, -angleRef.current * 20 / 13 + .21, colors);
     }
-
-    // Loop de Animação
-    function animate() {
-      ctx.clearRect(0, 0, W, H);
-
-      gears.forEach(gear => {
-        gear.angle += gear.speed;
-        drawGear(gear.x, gear.y, gear.radius, gear.teeth, gear.angle, gear.color);
-      });
-
-      requestAnimationFrame(animate);
+    function resize() {
+      const bounds = canvas.getBoundingClientRect();
+      width = bounds.width; height = bounds.height;
+      ratio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
+      draw();
     }
-
-    animate();
-
-    function handleResize() {
-      W = window.innerWidth;
-      H = window.innerHeight;
-      canvas.width = W;
-      canvas.height = H;
-      
-      gears[0].x = W * 0.1;  gears[0].y = H * 0.1;
-      gears[1].x = W * 0.9;  gears[1].y = H * 0.2;
-      gears[2].x = W * 0.8;  gears[2].y = H * 0.9;
-      gears[3].x = W * 0.15; gears[3].y = H * 0.85;
-      gears[4].x = W * 0.5;  gears[4].y = H * 0.5;
+    function tick(now) {
+      if (last) angleRef.current += Math.min(now - last, 50) * .000072;
+      last = now;
+      draw();
+      frame = requestAnimationFrame(tick);
     }
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      style={{
-        position: "fixed",
-        top: 0,
-        left: 0,
-        zIndex: -1,
-        width: "100vw",
-        height: "100vh",
-        background: "#020617",
-        pointerEvents: "none"
-      }}
-    />
-  );
-}
+    const observer = new ResizeObserver(resize);
+    observer.observe(canvas);
+    resize();
+    if (!paused) frame = requestAnimationFrame(tick);
+    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
+  }, [theme, paused]);
+  return <div className="engineering-background" aria-hidden="true"><canvas ref={canvasRef} /></div>;
+}
