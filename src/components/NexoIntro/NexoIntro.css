@@ -1,0 +1,31 @@
+.nexo-intro { position: relative; padding: 64px 40px 44px; border-block: 1px solid rgba(var(--brand-cyan-rgb), 0.12); background: rgba(6, 14, 28, 0.8); }
+.nexo-intro-inner { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; column-gap: 30px; align-items: center; }
+.nexo-intro-copy { position: relative; z-index: 1; }
+.nexo-intro-eyebrow { color: var(--brand-teal); font-size: 13px; font-weight: 650; letter-spacing: 0; }
+.nexo-intro h2 { color: #f4f8ff; margin: 16px 0 20px; font-size: 36px; line-height: 1.18; letter-spacing: 0; }
+.nexo-intro h2 span { color: var(--brand-cyan); }
+.nexo-intro-copy > p { max-width: 480px; color: #aebbd0; font-size: 16px; line-height: 1.75; margin: 0 0 26px; }
+.nexo-intro-note { display: block; max-width: 370px; margin-top: 15px; color: #8495ad; font-size: 13px; line-height: 1.6; }
+.nexo-intro-art { margin: 0; width: 100%; min-width: 0; }
+.nexo-intro-art img { display: block; width: 100%; height: auto; object-fit: contain; }
+.nexo-intro-steps { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; gap: 30px; margin: 36px 0 0; padding: 26px 0 0; border-top: 1px solid #1a2c3d; }
+.nexo-intro-steps li { display: flex; align-items: flex-start; gap: 12px; text-align: left; }
+.nexo-intro-steps svg { flex: 0 0 auto; margin-top: 2px; color: var(--brand-cyan); }
+.nexo-intro-steps li:nth-child(2) svg { color: var(--brand-violet); }
+.nexo-intro-steps li:nth-child(3) svg { color: var(--brand-mint); }
+.nexo-intro-steps strong { display: block; color: #e3eaf4; font-size: 14px; font-weight: 650; }
+.nexo-intro-steps span { display: block; color: #899bb2; font-size: 13px; line-height: 1.6; margin-top: 5px; }
+@media (max-width: 760px) {
+  .nexo-intro { padding: 42px 24px 32px; }
+  .nexo-intro-inner { grid-template-columns: 1fr; gap: 0; }
+  .nexo-intro h2 { font-size: 30px; }
+  .nexo-intro-copy > p { max-width: 560px; }
+  .nexo-intro-art { max-width: 520px; margin: 24px auto 0; }
+  .nexo-intro-steps { gap: 18px; margin-top: 24px; }
+}
+@media (max-width: 480px) {
+  .nexo-intro { padding-inline: 20px; }
+  .nexo-intro h2 { font-size: 28px; }
+  .nexo-intro-steps { grid-template-columns: 1fr; gap: 20px; }
+  .nexo-intro-button { width: 100%; }
+}

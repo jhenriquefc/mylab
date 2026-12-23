@@ -5,98 +5,93 @@ export default function ProjectsGrid() {
   const solutions = [
     {
       id: 1,
-      title: "Prototipagem & 3D",
-      desc: "Materializamos ideias. Produção de peças técnicas, cases, suportes e acessórios em bioplástico com precisão milimétrica.",
-      size: "large",
-      techs: ["PETG Reciclável", "PLA Premium", "Modelagem 3D"],
-      icon: "🖨️",
-      type: "grid",
-      linkTo: "/projetos",
-      images: [
-        "/imagens/3d-peca1.jpeg",
-        "/imagens/3d-peca2.jpeg",
-        "/imagens/3d-peca5.jpeg",
-        "/imagens/3d-peca4.jpeg"
-      ]
+      title: "Sites e landing pages",
+      desc: "Páginas para apresentar negócios, validar ofertas e transformar visitantes em contatos.",
+      techs: ["Presença digital", "Responsivo", "Conversão"],
+      icon: "WEB",
+      image: "/imagens/case-casa-carvalho.png"
     },
     {
       id: 2,
-      title: "Desenvolvimento Web",
-      desc: "Sites performáticos e aplicações sob medida. Focamos em design responsivo e experiência de usuário para destacar o seu negócio na internet.",
-      size: "medium",
-      techs: ["React", "E-commerce", "UX/UI"],
-      icon: "💻",
-      type: "single",
-      // Sugestão: Uma foto de um site rodando em um monitor ou notebook
-      image: "/imagens/giftlitoral-site.png" 
+      title: "Sistemas internos",
+      desc: "Interfaces para organizar cadastros, painéis, rotinas e fluxos que hoje ficam espalhados.",
+      techs: ["Gestão", "Dashboards", "Fluxos"],
+      icon: "SYS",
+      image: "/imagens/sistemas-internos.webp"
     },
     {
       id: 3,
-      title: "Engenharia & Hardware",
-      desc: "Soluções práticas para o seu setup. Automações locais, consertos e adaptações de peças eletrônicas para equipamentos e ferramentas.",
-      size: "medium",
-      techs: ["Eletrônica", "Projetos Físicos", "Automação"],
-      icon: "⚙️",
-      type: "single",
-      // Sugestão: Uma foto da sua mesa de trabalho, com solda ou fios, ou algo da sua loja
-      image: "/imagens/hardware-setup.jpeg"
+      title: "Produtos digitais",
+      desc: "Protótipos, assistentes com IA e experiências web para testar ideias com mais velocidade.",
+      techs: ["Produto", "IA aplicada", "Validação"],
+      icon: "UX",
+      image: "/imagens/giftlitoral-site.webp"
+    },
+    {
+      id: 4,
+      title: "Prototipagem 3D",
+      desc: "Peças físicas e protótipos sob demanda para testar formato, encaixe e uso real.",
+      techs: ["Impressão 3D", "PETG", "PLA"],
+      icon: "3D",
+      image: "/imagens/quilha-surf.webp"
     }
   ];
 
   return (
-    <section className="projects-section">
-      <div className="section-header">
-        <span className="section-subtitle">O Ecossistema MyLab</span>
-        <h2 className="section-title">Soluções & Serviços</h2>
+    <section className="projects-section defer-render">
+      <div className="section-header" data-reveal>
+        <span className="section-subtitle">Núcleo Digital</span>
+        <h2 className="section-title">Soluções digitais e prototipagem</h2>
+        <p className="section-intro">
+          A vitrine principal é digital: sites, interfaces e sistemas. A impressão 3D aparece
+          como uma área complementar para protótipos, peças sob medida e testes físicos.
+        </p>
       </div>
 
       <div className="bento-grid">
-        {solutions.map((solution) => {
-          const CardWrapper = solution.linkTo ? Link : 'div';
-          
-          return (
-            <CardWrapper 
-              to={solution.linkTo} 
-              key={solution.id} 
-              className={`bento-card ${solution.size} ${solution.linkTo ? 'clickable-card' : ''}`}
-            >
-              
-              {/* RENDERIZAÇÃO DAS IMAGENS */}
-              {solution.type === "single" ? (
-                <div className="card-image-single">
-                  <img src={solution.image} alt={solution.title} loading="lazy" />
-                </div>
-              ) : (
-                <div className="card-image-grid">
-                  {solution.images.map((imgUrl, index) => (
-                    <div key={index} className="grid-img-wrapper">
-                      <img src={imgUrl} alt={`Amostra 3D ${index + 1}`} loading="lazy" />
-                    </div>
-                  ))}
-                </div>
-              )}
+        {solutions.map((solution, index) => (
+          <Link
+            to="/projetos"
+            key={solution.id}
+            className="bento-card clickable-card"
+            data-reveal
+            style={{ "--reveal-delay": `${(index % 2) * 90}ms` }}
+          >
+            <div className="card-image-single">
+              <img src={solution.image} alt={solution.title} loading="lazy" decoding="async" />
+            </div>
 
-              {/* CONTEÚDO DE TEXTO */}
-              <div className="card-content">
-                <div className="card-header">
-                  <div className="card-icon">{solution.icon}</div>
-                  <h3>{solution.title}</h3>
-                </div>
-                <p>{solution.desc}</p>
-                
-                <div className="tech-tags">
-                  {solution.techs.map((tech, index) => (
-                    <span key={index} className="tech-tag">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+            <div className="card-content">
+              <div className="card-header">
+                <div className="card-icon">{solution.icon}</div>
+                <h3>{solution.title}</h3>
               </div>
-              
-              <div className="card-border-glow"></div>
-            </CardWrapper>
-          );
-        })}
+              <p>{solution.desc}</p>
+
+              <div className="tech-tags">
+                {solution.techs.map((tech) => (
+                  <span key={tech} className="tech-tag">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="card-border-glow"></div>
+          </Link>
+        ))}
+      </div>
+
+      <div className="impact-callout" data-reveal>
+        <div>
+          <span>Impacto ambiental no 3D</span>
+          <h3>Parte dos lucros em projetos 3D vai para o Instituto Argonauta</h3>
+        </div>
+        <p>
+          Na prototipagem física, o Núcleo Digital trabalha com escolha consciente de material
+          e redução de desperdício. Projetos 3D também ajudam a apoiar o Instituto Argonauta,
+          referência no resgate e na conservação da vida marinha no litoral norte.
+        </p>
       </div>
     </section>
   );

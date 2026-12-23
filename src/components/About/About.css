@@ -7,7 +7,7 @@
   flex-direction: column;
   align-items: center;
   overflow: hidden;
-  background: radial-gradient(circle at 10% 20%, rgba(0, 255, 166, 0.03) 0%, transparent 40%);
+  background: radial-gradient(circle at 10% 20%, rgba(var(--brand-mint-rgb), 0.03) 0%, transparent 40%);
 }
 
 .about-container {
@@ -19,23 +19,14 @@
   align-items: center;
 }
 
-/* --- ANIMAÇÃO DE ENTRADA CINEMÁTICA --- */
 .about-image-side {
-  opacity: 0;
-  transform: translateX(-150px) rotate(-5deg);
-  transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 1;
+  transform: none;
 }
 
 .about-text-side {
-  opacity: 0;
-  transform: translateX(150px);
-  transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.animate-in .about-image-side, 
-.animate-in .about-text-side {
   opacity: 1;
-  transform: translateX(0) rotate(0deg);
+  transform: none;
 }
 
 /* --- TRATAMENTO DA IMAGEM PRINCIPAL (SEU PERFIL) --- */
@@ -73,8 +64,8 @@
 .scan-line {
   position: absolute;
   top: 0; left: 0; width: 100%; height: 4px;
-  background: #00ffa6;
-  box-shadow: 0 0 15px #00ffa6;
+  background: var(--brand-mint);
+  box-shadow: 0 0 15px var(--brand-mint);
   z-index: 10;
   opacity: 0;
   animation: scan 3s linear infinite paused;
@@ -90,7 +81,7 @@
   bottom: 10px; left: 10px;
   font-family: 'Fira Code', monospace;
   font-size: 8px;
-  color: #00ffa6;
+  color: var(--brand-mint);
   display: flex;
   flex-direction: column;
 }
@@ -100,7 +91,7 @@
   margin: 30px 0;
   padding: 20px;
   background: rgba(255, 255, 255, 0.02);
-  border-left: 2px solid #00ffa6;
+  border-left: 2px solid var(--brand-mint);
 }
 
 .section-subtitle {
@@ -129,32 +120,32 @@
 
 .bar-fill {
   height: 100%;
-  background: #00ffa6;
-  box-shadow: 0 0 10px rgba(0, 255, 166, 0.5);
+  background: var(--brand-mint);
+  box-shadow: 0 0 10px rgba(var(--brand-mint-rgb), 0.5);
   border-radius: 2px;
   transition: width 2s ease-out 1s; 
 }
 
 /* CABEÇALHO E TEXTO */
 .about-title { font-size: 56px; color: #fff; line-height: 1; margin: 5px 0; }
-.about-title span { color: #00ffa6; font-weight: 200; }
+.about-title span { color: var(--brand-mint); font-weight: 200; }
 
 .about-role { color: #94a3b8; font-size: 16px; margin-bottom: 20px; font-weight: normal; }
 
 .status-badge {
   display: flex; align-items: center; gap: 8px;
   font-family: 'Fira Code', monospace; font-size: 10px;
-  color: #00ffa6; margin-bottom: 10px;
+  color: var(--brand-mint); margin-bottom: 10px;
 }
 
 .pulse-mini {
-  width: 6px; height: 6px; background: #00ffa6;
+  width: 6px; height: 6px; background: var(--brand-mint);
   border-radius: 50%; animation: pulse 2s infinite;
 }
 
 @keyframes pulse {
-  0% { opacity: 1; box-shadow: 0 0 0 0 rgba(0, 255, 166, 0.7); }
-  70% { opacity: 0.5; box-shadow: 0 0 0 10px rgba(0, 255, 166, 0); }
+  0% { opacity: 1; box-shadow: 0 0 0 0 rgba(var(--brand-mint-rgb), 0.7); }
+  70% { opacity: 0.5; box-shadow: 0 0 0 10px rgba(var(--brand-mint-rgb), 0); }
   100% { opacity: 1; }
 }
 
@@ -180,8 +171,8 @@
 }
 
 .extra-label { color: #64748b; }
-.extra-value { color: #00ffa6; }
-.social-link a { color: #00d9ff; text-decoration: none; }
+.extra-value { color: var(--brand-mint); }
+.social-link a { color: var(--brand-cyan); text-decoration: none; }
 .social-link a:hover { text-decoration: underline; }
 
 /* =========================================
@@ -190,21 +181,15 @@
 .about-eco-section {
   width: 100%;
   max-width: 1100px;
-  margin-top: 80px; 
-  opacity: 0;
-  transform: translateY(50px);
-  transition: all 1s cubic-bezier(0.16, 1, 0.3, 1) 0.5s;
-}
-
-.animate-in-up {
+  margin-top: 80px;
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 .eco-card {
   display: flex;
   background: rgba(2, 6, 23, 0.6);
-  border: 1px solid rgba(0, 255, 166, 0.2);
+  border: 1px solid rgba(var(--brand-mint-rgb), 0.2);
   border-radius: 8px;
   overflow: hidden;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
@@ -213,7 +198,7 @@
 
 .eco-card:hover {
   transform: translateY(-5px);
-  border-color: rgba(0, 255, 166, 0.4);
+  border-color: rgba(var(--brand-mint-rgb), 0.4);
 }
 
 /* ÁREA DA IMAGEM E TRATAMENTOS TÉCNICOS */
@@ -254,13 +239,13 @@
   position: absolute;
   top: 20px;
   left: 20px;
-  background: rgba(0, 255, 166, 0.1);
-  color: #00ffa6;
+  background: rgba(var(--brand-mint-rgb), 0.1);
+  color: var(--brand-mint);
   padding: 6px 12px;
   border-radius: 4px;
   font-size: 11px;
   font-family: 'Fira Code', monospace;
-  border: 1px solid rgba(0, 255, 166, 0.3);
+  border: 1px solid rgba(var(--brand-mint-rgb), 0.3);
   backdrop-filter: blur(5px);
   z-index: 2;
   text-transform: uppercase;
@@ -292,7 +277,7 @@
 }
 
 .eco-card-content strong {
-  color: #00ffa6;
+  color: var(--brand-mint);
   font-weight: normal;
 }
 
@@ -311,7 +296,7 @@
 }
 
 .stat-value {
-  color: #00d9ff;
+  color: var(--brand-cyan);
   font-size: 18px;
   font-weight: bold;
   font-family: 'Fira Code', monospace;
@@ -329,8 +314,8 @@
   align-self: flex-start;
   padding: 10px 20px;
   background: transparent;
-  color: #00ffa6;
-  border: 1px solid rgba(0, 255, 166, 0.5);
+  color: var(--brand-mint);
+  border: 1px solid rgba(var(--brand-mint-rgb), 0.5);
   border-radius: 4px;
   text-decoration: none;
   font-family: 'Fira Code', monospace;
@@ -339,9 +324,9 @@
 }
 
 .eco-btn:hover {
-  background: rgba(0, 255, 166, 0.1);
-  box-shadow: 0 0 15px rgba(0, 255, 166, 0.2);
-  border-color: #00ffa6;
+  background: rgba(var(--brand-mint-rgb), 0.1);
+  box-shadow: 0 0 15px rgba(var(--brand-mint-rgb), 0.2);
+  border-color: var(--brand-mint);
 }
 
 /* =========================================
@@ -349,8 +334,8 @@
    ========================================= */
 @media (max-width: 850px) {
   .about-container { grid-template-columns: 1fr; gap: 40px;}
-  .about-image-side { transform: translateY(-50px); }
-  .about-text-side { transform: translateY(50px); }
+  .about-image-side,
+  .about-text-side { transform: none; }
   
   .eco-card {
     flex-direction: column; 
@@ -371,4 +356,4 @@
   .eco-card-content h2 {
     font-size: 20px;
   }
-}
+}

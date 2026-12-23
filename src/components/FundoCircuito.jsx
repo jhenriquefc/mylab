@@ -12,12 +12,16 @@ export default function FundoCircuito() {
     canvas.width = W;
     canvas.height = H;
 
+    const palette = getComputedStyle(document.documentElement);
+    const mint = palette.getPropertyValue("--brand-mint-rgb").trim();
+    const cyan = palette.getPropertyValue("--brand-cyan-rgb").trim();
+
     // V2.1: Opacidade reduzida drasticamente (0.05 - 0.07) para virar marca d'água
     const gears = [
-      { x: W * 0.1, y: H * 0.1, radius: 150, teeth: 16, speed: 0.002, angle: 0, color: "rgba(0, 255, 166, 0.07)" },
-      { x: W * 0.9, y: H * 0.2, radius: 250, teeth: 24, speed: -0.0015, angle: 0.5, color: "rgba(0, 217, 255, 0.05)" },
-      { x: W * 0.8, y: H * 0.9, radius: 180, teeth: 20, speed: 0.003, angle: 0, color: "rgba(0, 255, 166, 0.07)" },
-      { x: W * 0.15, y: H * 0.85, radius: 220, teeth: 22, speed: -0.001, angle: 1, color: "rgba(0, 217, 255, 0.05)" },
+      { x: W * 0.1, y: H * 0.1, radius: 150, teeth: 16, speed: 0.002, angle: 0, color: `rgba(${mint}, 0.07)` },
+      { x: W * 0.9, y: H * 0.2, radius: 250, teeth: 24, speed: -0.0015, angle: 0.5, color: `rgba(${cyan}, 0.05)` },
+      { x: W * 0.8, y: H * 0.9, radius: 180, teeth: 20, speed: 0.003, angle: 0, color: `rgba(${mint}, 0.07)` },
+      { x: W * 0.15, y: H * 0.85, radius: 220, teeth: 22, speed: -0.001, angle: 1, color: `rgba(${cyan}, 0.05)` },
       // Engrenagem central (fundo muito sutil)
       { x: W * 0.5, y: H * 0.5, radius: 400, teeth: 36, speed: 0.0008, angle: 0, color: "rgba(255, 255, 255, 0.02)" },
     ];
@@ -136,4 +140,4 @@ export default function FundoCircuito() {
       }}
     />
   );
-}
+}

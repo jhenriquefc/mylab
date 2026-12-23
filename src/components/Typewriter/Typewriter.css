@@ -1,7 +1,7 @@
 .typewriter-text {
-  color: #00d9ff;
-  text-shadow: 0 0 15px rgba(0, 217, 255, 0.5);
-  border-right: 3px solid #9b5cff;
+  color: var(--brand-cyan);
+  text-shadow: 0 0 12px rgba(var(--brand-cyan-rgb), 0.18);
+  border-right: 3px solid var(--brand-violet);
   padding-right: 5px;
   animation: blinkCursor 0.8s step-end infinite;
   font-weight: 800;
@@ -9,5 +9,5 @@
 
 @keyframes blinkCursor {
   from, to { border-color: transparent; }
-  50% { border-color: #9b5cff; }
-}
+  50% { border-color: var(--brand-violet); }
+}

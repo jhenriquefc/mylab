@@ -1,0 +1,5 @@
+desktop/
+nexo-core/
+public/imagens/nexo/*.png
+public/imagens/nexo/*.md
+**/*.log

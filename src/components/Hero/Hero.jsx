@@ -1,52 +1,64 @@
 import { Link } from "react-router-dom";
+import BrandNucleusIcon from "../BrandNucleusIcon";
 import Typewriter from "../Typewriter/Typewriter";
 import "./Hero.css";
 
 export default function Hero() {
-  // Strings totalmente focadas no ecossistema 3D e Sustentabilidade
   const techStrings = [
-    "Impressão 3D de Precisão.", 
-    "Manufatura Sustentável.", 
-    "Prototipagem de Produtos.", 
-    "Engenharia em Bioplástico."
+    "interfaces web.",
+    "landing pages.",
+    "sistemas internos.",
+    "produtos digitais.",
+    "soluções com IA."
   ];
 
   return (
     <section className="hero">
       <div className="hero-content">
-        <span className="hero-tag">
-          <span className="live-dot"></span> MYLAB_MAKER // ONLINE
-        </span>
-        
         <h1 className="hero-title">
-          Soluções avançadas em <br />
+          Soluções digitais para transformar ideias em <br />
           <Typewriter texts={techStrings} />
         </h1>
-        
+
         <p className="hero-subtitle">
-          Transformando ideias digitais em realidade tangível. Prototipagem e produção 
-          de peças físicas com foco em alta resistência e responsabilidade ambiental.
+          Criação de interfaces, landing pages e sistemas sob medida para negócios que
+          precisam se apresentar melhor, organizar processos e validar produtos digitais.
         </p>
-        
+
         <div className="hero-buttons">
-          {/* BOTÃO 1: Foco em Vendas/Contato */}
-          <Link to="/contato" className="btn-primary">
-            &gt; Iniciar Projeto_
+          <Link to="/contato" className="site-button btn-primary">
+            Iniciar projeto
           </Link>
-          
-          {/* BOTÃO 2: Foco em Portfólio  */}
-          <Link to="/projetos" className="btn-secondary">
-            Explorar Showcase 3D
+
+          <Link to="/projetos" className="site-button btn-secondary">
+            Ver projetos
           </Link>
-        
-          {/* BOTÃO 3: Foco em Carreira/Recrutamento */}
-          <a 
-            href="/Curriculo Jose Carvalho - 2026.pdf" 
+
+          <a
+            href="/Curriculo Jose Carvalho - 2026.pdf"
             download="Curriculo_Jose_Carvalho_2026.pdf"
-            className="btn-tertiary"
+            className="site-button btn-tertiary"
           >
-            [ Download CV ]
+            Baixar currículo
           </a>
+        </div>
+
+        <div className="hero-signature">
+          <div className="hero-logo-orbit" aria-hidden="true">
+            <span className="hero-logo-icon">
+              <BrandNucleusIcon />
+            </span>
+            <span className="particle particle-a"></span>
+            <span className="particle particle-b"></span>
+            <span className="particle particle-c"></span>
+            <span className="particle particle-d"></span>
+            <span className="particle particle-e"></span>
+          </div>
+
+          <span className="hero-tag">
+            <span className="live-dot"></span>
+            <span>Núcleo Digital, desenvolvendo um universo de ideias</span>
+          </span>
         </div>
       </div>
     </section>

@@ -1,32 +1,31 @@
 import "./Marquee.css";
 
 export default function Marquee() {
-
   const technologies = [
-    { name: "Integração de Sistemas", special: true }, 
-    { name: "Criação de Sites / React", special: false },
-    { name: "Impressão 3D Sob Demanda", special: true }, // Focado no serviço direto
-    { name: "Automação de Processos", special: false }, // Pode ser tanto Python quanto integrações
-    { name: "Prototipagem e Modelagem", special: false },
-    { name: "SAP Cloud Platform", special: true }, 
-    { name: "Soluções Web e Físicas", special: false }, // Une os dois mundos
-    { name: "APIs & Webhooks", special: false }
+    { name: "Landing pages", special: true },
+    { name: "Interfaces web", special: false },
+    { name: "Sistemas internos", special: true },
+    { name: "Automação de processos", special: false },
+    { name: "Produtos digitais", special: false },
+    { name: "Soluções com IA", special: true },
+    { name: "Integrações e APIs", special: true },
+    { name: "Dashboards operacionais", special: false },
+    { name: "Presença digital", special: false }
   ];
 
-  // Duplicar a lista para loop infinito
   const listItems = [...technologies, ...technologies];
 
   return (
     <div className="marquee-container">
       <div className="marquee-content">
         {listItems.map((tech, index) => (
-          <div key={index} className={`marquee-item ${tech.special ? "special-tech" : ""}`}>
+          <div key={`${tech.name}-${index}`} className={`marquee-item ${tech.special ? "special-tech" : ""}`}>
             <span className="tech-name">{tech.name}</span>
             <span className="tech-dot">•</span>
           </div>
         ))}
       </div>
-      
+
       <div className="marquee-fade-left"></div>
       <div className="marquee-fade-right"></div>
     </div>

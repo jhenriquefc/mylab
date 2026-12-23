@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import EcoBanner from "../components/EcoBanner/EcoBanner";
 import Hero from "../components/Hero/Hero";
+import NexoIntro from "../components/NexoIntro/NexoIntro";
 import Marquee from "../components/Marquee/Marquee";
 import ProjectsGrid from "../components/ProjectsGrid/ProjectsGrid";
 import SkillsMetrics from "../components/SkillsMetrics/SkillsMetrics";
@@ -20,7 +20,7 @@ export default function Home() {
     <main className={`home-wrapper ${isVisible ? "animate-in" : ""}`}>
       <Marquee />
       <Hero />
-      <EcoBanner />
+      <NexoIntro />
       <ProjectsGrid />
       <SkillsMetrics />
       <Timeline />

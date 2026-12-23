@@ -1,74 +1,169 @@
 .skills-metrics {
-  padding: 80px 40px;
+  padding: 88px 40px;
   max-width: 1200px;
   margin: 0 auto;
 }
 
-.metrics-grid {
+.skills-heading {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 25px;
-  margin-top: 40px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+  gap: 56px;
+  align-items: end;
 }
 
-.metric-card {
-  background: rgba(2, 6, 23, 0.7);
-  border: 1px solid rgba(0, 217, 255, 0.2);
-  padding: 20px;
-  border-radius: 8px;
-  position: relative;
+.skills-heading .section-title {
+  margin-bottom: 0;
 }
 
-.metric-card:hover {
-  border-color: #00ffa6;
-  background: rgba(0, 255, 166, 0.02);
+.skills-heading > p {
+  max-width: 520px;
+  margin: 0 0 4px;
+  color: #94a3b8;
+  font-size: 15px;
+  line-height: 1.7;
 }
 
-.metric-info {
+.competencies-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 42px;
+}
+
+.competency-card {
+  min-height: 330px;
   display: flex;
+  flex-direction: column;
+  padding: 26px;
+  background: rgba(5, 13, 30, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 7px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 220ms ease, background 220ms ease, transform 220ms ease;
+}
+
+.competency-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--brand-mint), var(--brand-cyan) 58%, transparent);
+  opacity: 0.55;
+}
+
+.competency-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(var(--brand-cyan-rgb), 0.38);
+  background: rgba(7, 18, 38, 0.82);
+}
+
+.competency-card-header {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
-  margin-bottom: 15px;
-  font-family: 'Courier New', Courier, monospace;
+  gap: 14px;
+  margin-bottom: 22px;
 }
 
-.skill-name {
-  color: #fff;
-  font-weight: bold;
-  font-size: 14px;
+.competency-icon {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand-cyan);
+  background: rgba(var(--brand-cyan-rgb), 0.06);
+  border: 1px solid rgba(var(--brand-cyan-rgb), 0.25);
+  border-radius: 6px;
 }
 
-.skill-status {
-  color: #00ffa6;
-  font-size: 10px;
-  border: 1px solid #00ffa6;
-  padding: 2px 6px;
+.competency-context {
+  color: var(--brand-mint);
+  font: 10px "Fira Code", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 5px 8px;
+  background: rgba(var(--brand-mint-rgb), 0.04);
+  border: 1px solid rgba(var(--brand-mint-rgb), 0.2);
   border-radius: 4px;
 }
 
-/* BARRA DE PROGRESSO */
-.progress-container {
-  width: 100%;
-  height: 6px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 10px;
-  overflow: hidden;
-  margin-bottom: 15px;
+.competency-card h3 {
+  margin: 0 0 12px;
+  color: #f8fafc;
+  font-size: 20px;
+  letter-spacing: 0;
 }
 
-.progress-bar {
-  height: 100%;
-  background: linear-gradient(90deg, #00d9ff, #00ffa6);
-  box-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+.competency-card > p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.65;
 }
 
-.metric-footer {
+.competency-tags {
   display: flex;
-  justify-content: space-between;
-  font-size: 11px;
-  color: #64748b;
-  font-family: 'Courier New', Courier, monospace;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 20px 0 24px;
 }
 
-.skill-percentage {
-  color: #00d9ff;
+.competency-tags span {
+  padding: 5px 8px;
+  color: #aebdce;
+  background: rgba(148, 163, 184, 0.055);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 4px;
+  font: 10px "Fira Code", monospace;
 }
+
+.competency-proof {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: auto;
+  padding-top: 15px;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.competency-proof span {
+  color: #59697e;
+  font: 9px "Fira Code", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+}
+
+.competency-proof strong {
+  color: #d7e2ef;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (max-width: 820px) {
+  .skills-heading {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .competencies-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .skills-metrics {
+    padding: 64px 20px;
+  }
+
+  .competency-card {
+    min-height: 0;
+    padding: 22px 20px;
+  }
+
+  .competency-context {
+    max-width: 190px;
+    text-align: right;
+  }
+}

@@ -1,17 +1,16 @@
-import React from 'react';
-import './EcoBanner.css';
+import "./EcoBanner.css";
 
 export default function EcoBanner() {
   return (
     <div className="eco-faixa-container">
       <div className="eco-faixa-content">
         <span className="eco-faixa-item">
-          <span className="eco-icon">🌱</span> 
-          <strong> IMPACTO REAL:</strong> % DOS LUCROS DESTINADOS À CONSERVAÇÃO AMBIENTAL
+          <strong>Prototipagem 3D</strong>
+          materiais escolhidos conforme uso, resistência e acabamento
         </span>
         <span className="eco-faixa-divider">//</span>
         <span className="eco-faixa-item">
-          PRODUÇÃO CONSCIENTE COM <strong>BIOPLÁSTICO PLA</strong> E <strong>PETG RECICLÁVEL</strong>
+          Parte dos lucros em projetos 3D é destinada ao Instituto Argonauta
         </span>
       </div>
     </div>

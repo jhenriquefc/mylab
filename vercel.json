@@ -1,5 +1,10 @@
 {
+  "functions": {
+    "api/chat.js": { "maxDuration": 30 },
+    "api/voice.js": { "maxDuration": 30 },
+    "api/nexo-stream.js": { "maxDuration": 30 }
+  },
   "rewrites": [
     { "source": "/(.*)", "destination": "/" }
   ]
-}
+}

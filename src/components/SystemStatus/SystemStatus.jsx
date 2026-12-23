@@ -1,39 +1,17 @@
-import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import { MessageCircle } from "lucide-react";
 import "./SystemStatus.css";
 
 export default function SystemStatus() {
-  const [quote, setQuote] = useState("INITIALIZING_KANYE_LOG...");
-  const [loading, setLoading] = useState(true);
-
-  const fetchQuote = async () => {
-    setLoading(true);
-    try {
-      const response = await fetch("https://api.kanye.rest");
-      const data = await response.json();
-      setQuote(data.quote.toUpperCase());
-    } catch (error) {
-      setQuote("SYSTEM_ERROR: COULD_NOT_REACH_KANYE_SERVER");
-    }
-    setLoading(false);
-  };
-
-  useEffect(() => {
-    fetchQuote();
-  }, []);
-
   return (
-    <div className="status-container">
-      <div className="status-header">
-        <span className="status-label">KANYE_WEST_ALERT:</span>
-        <button onClick={fetchQuote} className="refresh-btn">
-          {loading ? "SYNCING..." : "RE_RUN_LOG"}
-        </button>
+    <section className="project-invitation" aria-labelledby="project-invitation-title">
+      <div className="project-invitation-inner">
+        <div>
+          <h2 id="project-invitation-title">Vamos tirar sua ideia do papel?</h2>
+          <p>Conte o que você tem em mente. A gente encontra o próximo passo.</p>
+        </div>
+        <Link to="/contato" className="site-button btn-primary"><MessageCircle size={18} aria-hidden="true" /> Vamos conversar</Link>
       </div>
-      <div className="status-box">
-        <p className="status-text">
-          <span className="cursor">&gt;</span> "{quote}"
-        </p>
-      </div>
-    </div>
+    </section>
   );
 }
