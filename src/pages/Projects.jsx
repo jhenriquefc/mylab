@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
+import ProjectCover from "../components/ProjectCover/ProjectCover";
 import "../components/Projects/Projects.css";
 
 export default function Projects() {
@@ -8,28 +9,24 @@ export default function Projects() {
       id: "casa-carvalho",
       title: "Casa Carvalho",
       category: "Site institucional",
-      image: "/imagens/case-casa-carvalho.png",
       description: "Site publicado para negócio local, com foco em presença digital, categorias bem organizadas e comunicação mais clara com clientes."
     },
     {
       id: "gift-litoral",
       title: "Gift Litoral",
       category: "Produto digital",
-      image: "/imagens/giftlitoral-site.webp",
       description: "Interface web pensada para apresentar uma experiência simples de compra, navegação responsiva e oferta fácil de entender."
     },
     {
       id: "sistemas-internos",
       title: "Sistemas e interfaces",
       category: "Gestão digital",
-      image: "/imagens/sistemas-internos.webp",
       description: "Estudos de telas operacionais, dashboards e fluxos internos para transformar processos espalhados em interfaces mais fáceis de usar."
     },
     {
       id: "fluxos-integracao",
       title: "Fluxos de integração",
       category: "Integrações e APIs",
-      image: "/imagens/fluxos-integracao-slate.webp",
       description: "Representações visuais de integrações, payloads, APIs e rastreabilidade para produtos digitais e sistemas internos."
     }
   ];
@@ -117,11 +114,11 @@ export default function Projects() {
               style={{ "--reveal-delay": `${(index % 2) * 90}ms` }}
             >
               <div className="digital-image">
-                <img src={item.image} alt={item.title} loading="lazy" decoding="async" />
-                <div className="category-badge">{item.category}</div>
+                <ProjectCover project={item.id} />
               </div>
 
               <div className="digital-info">
+                <span className="digital-category">{item.category}</span>
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
                 <span className="digital-card-action">

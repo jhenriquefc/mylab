@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import Hero from '../components/Hero/Hero';
+import ProjectCover from '../components/ProjectCover/ProjectCover';
 import './Home.css';
 
 const featured = [
-  { title: 'Casa Carvalho', category: 'Site institucional', image: '/imagens/case-casa-carvalho.png' },
-  { title: 'Gift Litoral', category: 'Produto digital', image: '/imagens/giftlitoral-site.webp' },
+  { id: 'casa-carvalho', title: 'Casa Carvalho', category: 'Site institucional' },
+  { id: 'gift-litoral', title: 'Gift Litoral', category: 'Produto digital' },
 ];
 
 export default function Home({ theme }) {
@@ -18,9 +19,9 @@ export default function Home({ theme }) {
           <Link to="/projetos" className="home-work-all">Todos os projetos <ArrowUpRight size={19} /></Link>
         </div>
         <div className="home-work-grid">
-          {featured.map(({ title, category, image }) => (
-            <Link to="/projetos" key={title} className="home-work-item" data-reveal>
-              <div className="home-work-image"><img src={image} alt={title} loading="lazy" decoding="async" /><span><ArrowUpRight size={24}/></span></div>
+          {featured.map(({ id, title, category }) => (
+            <Link to="/projetos" key={id} className="home-work-item" data-reveal>
+              <div className="home-work-image"><ProjectCover project={id} /><span><ArrowUpRight size={24}/></span></div>
               <div className="home-work-caption"><h3>{title}</h3><span>{category}</span></div>
             </Link>
           ))}
