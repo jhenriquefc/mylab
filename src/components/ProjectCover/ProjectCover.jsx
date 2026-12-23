@@ -1,36 +1,10 @@
 import { Activity, ArrowDownUp, Check, CircleGauge, Database, FileCode2, GitBranch, Layers3, LayoutDashboard, Network, Settings } from 'lucide-react';
 import './ProjectCover.css';
 
-function BrowserFrame({ image, className = '' }) {
+function ConceptCover({ image }) {
   return (
-    <div className={`cover-browser ${className}`}>
-      <div className="cover-browser-bar"><i /><i /><i /><span /></div>
+    <div className="cover-art cover-concept">
       <img src={image} alt="" loading="lazy" decoding="async" />
-    </div>
-  );
-}
-
-function RetailCover() {
-  return (
-    <div className="cover-art cover-retail">
-      <div className="cover-retail-geometry" />
-      <div className="cover-retail-window">
-        <BrowserFrame image="/imagens/case-casa-carvalho.png" />
-      </div>
-      <span className="cover-footnote">Identidade digital · Comércio</span>
-    </div>
-  );
-}
-
-function GiftCover() {
-  return (
-    <div className="cover-art cover-gift">
-      <div className="cover-gift-disc" />
-      <BrowserFrame className="cover-gift-desktop" image="/imagens/giftlitoral-site.webp" />
-      <div className="cover-gift-phone">
-        <img src="/imagens/giftlitoral-mobile.png" alt="" loading="lazy" decoding="async" />
-      </div>
-      <span className="cover-footnote">Web · Mobile</span>
     </div>
   );
 }
@@ -113,8 +87,8 @@ function IntegrationCover() {
 }
 
 const covers = {
-  'casa-carvalho': { artwork: <RetailCover />, title: 'Casa Carvalho: captura real do site em uma janela de navegador.' },
-  'gift-litoral': { artwork: <GiftCover />, title: 'Gift Litoral: capturas reais das versões desktop e mobile.' },
+  'casa-carvalho': { artwork: <ConceptCover image="/imagens/projetos/casa-carvalho-conceito.webp" />, title: 'Composição conceitual de comércio digital e logística para Casa Carvalho.' },
+  'gift-litoral': { artwork: <ConceptCover image="/imagens/projetos/gift-joias-conceito.webp" />, title: 'Composição conceitual para a experiência de compra e presente de uma joalheria.' },
   'sistemas-internos': { artwork: <DashboardCover />, title: 'Estudo visual de uma interface de gestão operacional com dados ilustrativos.' },
   'fluxos-integracao': { artwork: <IntegrationCover />, title: 'Representação ilustrativa de um fluxo de integração entre sistemas.' },
 };

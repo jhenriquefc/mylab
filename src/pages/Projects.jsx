@@ -9,13 +9,13 @@ export default function Projects() {
       id: "casa-carvalho",
       title: "Casa Carvalho",
       category: "Site institucional",
-      description: "Site publicado para negócio local, com foco em presença digital, categorias bem organizadas e comunicação mais clara com clientes."
+      description: "Presença digital para um comércio de materiais elétricos e hidráulicos, facilitando a descoberta de categorias e o contato comercial."
     },
     {
       id: "gift-litoral",
       title: "Gift Litoral",
       category: "Produto digital",
-      description: "Interface web pensada para apresentar uma experiência simples de compra, navegação responsiva e oferta fácil de entender."
+      description: "Uma vitrine digital de joias que valoriza as coleções, a descoberta e a experiência de compra com uma identidade inspirada no litoral."
     },
     {
       id: "sistemas-internos",

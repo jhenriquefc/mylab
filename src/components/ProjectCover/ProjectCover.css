@@ -2,25 +2,8 @@
 .cover-art { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; overflow:hidden; font-family:'Instrument Sans',Arial,sans-serif; transition:transform .75s cubic-bezier(.16,1,.3,1); isolation:isolate; }
 :is(.digital-card,.home-work-item):is(:hover,:focus-visible) .cover-art { transform:scale(1.035); }
 .cover-footnote { position:absolute; bottom:4.2%; left:5%; font-size:1.6cqw; letter-spacing:.04em; font-weight:550; opacity:.8; }
-.cover-browser { position:relative; overflow:hidden; background:white; border-radius:1.05cqw; box-shadow:0 2.3cqw 4.2cqw #15202540,0 .2cqw .7cqw #0002; border:1px solid #868b8f45; }
-.cover-browser-bar { display:flex; align-items:center; gap:.4cqw; padding:0 1.1cqw; height:2.5cqw; background:#f1f2f1; border-bottom:1px solid #d8d9d8; }
-.cover-browser-bar i { display:block; width:.6cqw; height:.6cqw; border-radius:50%;background:#b6b9b9; }
-.cover-browser-bar span { height:.9cqw; width:28%; border-radius:1cqw; background:#dedfdf; margin:auto; position:relative; left:-1.2cqw; }
-.cover-art .cover-browser img,.cover-art .cover-gift-phone img { width:100%; height:auto; object-fit:contain; display:block; transform:none!important; transition:none; }
-
-/* Retail project: warm neutral art direction with an authentic desktop preview. */
-.cover-retail { background:linear-gradient(140deg,#f5e8df 0%,#e8d3c9 55%,#c49683 100%); color:#563a31; }
-.cover-retail-geometry { position:absolute; inset:-25% -10% -50% 45%; border-radius:50%; background:linear-gradient(135deg,#b34b36 0%,#c8755a 65%,#d9a08d 100%); transform:rotate(-22deg); box-shadow:inset 0 0 0 1px #fff4; }
-.cover-retail-geometry::after { content:""; position:absolute; inset:4%; border:1px solid #ffece55c; border-radius:50%; }
-.cover-retail-window { position:relative; width:75%; transform:translateY(-1.4cqw); }
-.cover-retail-window .cover-browser { box-shadow:0 4.3cqw 6cqw #753d3640,0 .5cqw 1.2cqw #48404424; }
-
-/* Jewelry project: two authentic viewports balanced on a deep coastal palette. */
-.cover-gift { background:linear-gradient(145deg,#c9d8d6 0%,#a4bcb8 52%,#7f9a99 100%); color:#243d42; }
-.cover-gift-disc { position:absolute; height:110%; aspect-ratio:1; right:-13%; top:-22%; border-radius:50%; background:linear-gradient(140deg,#124351,#1c5d67 60%,#598088); box-shadow:0 0 0 1px #ecf2e744, inset 0 0 0 1.6cqw #e7f0df09; }
-.cover-gift-desktop { position:absolute; width:76%; top:23%; left:6%; transform:rotate(-3deg); box-shadow:0 3.2cqw 5.4cqw #183e4666; }
-.cover-gift-phone { position:absolute; width:29%; top:16%; right:10%; padding:.65cqw; border-radius:2.3cqw; background:#182d34; border:1px solid #b7c7c5; overflow:hidden; box-shadow:0 3.5cqw 4cqw #0d293b55; transform:rotate(5deg); }
-.cover-art .cover-gift-phone img { border-radius:1.65cqw; }
+.cover-concept { background: var(--soft); }
+.cover-concept img { display:block; width:100%; height:100%; object-fit:cover; object-position:center; transform:none!important; transition:none; }
 
 /* Dashboard study: a crisp editorial UI composition with illustrative data. */
 .cover-dashboard { background:linear-gradient(140deg,#dbe5e4,#b8cccc); color:#426164; }
