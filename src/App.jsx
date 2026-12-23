@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 // Componentes Globais
@@ -59,15 +60,34 @@ function App() {
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem("nucleo-theme", theme);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#171a1c' : '#f6f5f0');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#141718' : '#f6f5f0');
   }, [theme]);
+  function toggleTheme(event) {
+    const next = theme === "dark" ? "light" : "dark";
+    const change = () => flushSync(() => setTheme(next));
+    if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setTheme(next);
+      return;
+    }
+    const { x, y, width, height } = event.currentTarget.getBoundingClientRect();
+    const cx = x + width / 2;
+    const cy = y + height / 2;
+    const radius = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy));
+    const transition = document.startViewTransition(change);
+    transition.ready.then(() => {
+      document.documentElement.animate(
+        { clipPath: [`circle(0px at ${cx}px ${cy}px)`, `circle(${radius}px at ${cx}px ${cy}px)`] },
+        { duration: 650, easing: "cubic-bezier(.22,.75,.25,1)", pseudoElement: "::view-transition-new(root)" }
+      );
+    }).catch(() => {});
+  }
   return (
     <Router>
       <ScrollToTop />
       <ScrollReveal />
 
       <div className="App">
-        <Header theme={theme} onToggleTheme={() => setTheme(current => current === "dark" ? "light" : "dark")} />
+        <Header theme={theme} onToggleTheme={toggleTheme} />
 
         <Suspense fallback={<RouteFallback />}>
           <Routes>

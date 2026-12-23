@@ -28,8 +28,8 @@ export default function Header({ theme, onToggleTheme }) {
           <NavLink to="/contato" onClick={closeMenu}>Contato</NavLink>
         </nav>
         <div className="header-actions">
-          <button className="theme-toggle" type="button" onClick={onToggleTheme} aria-label={dark ? 'Ativar modo claro' : 'Ativar modo escuro'}>
-            {dark ? <Sun size={16} /> : <Moon size={16} />}{dark ? 'Claro' : 'Escuro'}
+          <button className="theme-toggle" type="button" onClick={onToggleTheme} aria-pressed={dark} aria-label={dark ? 'Ativar modo claro' : 'Ativar modo escuro'}>
+            <span className="theme-thumb" aria-hidden="true" /><Sun size={15} aria-hidden="true" /><Moon size={15} aria-hidden="true" />
           </button>
           <button className="menu-toggle" type="button" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => setMenuOpen(value => !value)}>
             {menuOpen ? <X size={20} /> : <Menu size={20} />}

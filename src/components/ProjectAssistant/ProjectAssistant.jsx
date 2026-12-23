@@ -65,7 +65,7 @@ function NexoBotAvatar({ small = false, large = false, active = false, state = "
       aria-hidden="true"
     >
       <i className="nexo-antenna" />
-      <span className="nexo-head"><b /><b /></span>
+      <span className="nexo-head"><span className="nexo-eyes"><b /><b /></span></span>
     </span>
   );
 }
@@ -1216,7 +1216,7 @@ export default function ProjectAssistant({ openRequest = 0 }) {
           <div className="assistant-messages" aria-live="polite">
             {messages.length === 1 && messages[0].id === "welcome" && (
               <div className="assistant-welcome">
-                <div className="assistant-mascot-stage"><NexoBotAvatar large state="idle" /></div>
+                <div className="assistant-mascot-stage"><NexoBotAvatar large state={agentState} active={agentState !== "idle"} /></div>
                 <strong>Vamos criar algo?</strong>
                 <p>Me conte sua ideia. Eu ajudo você a encontrar o próximo passo.</p>
               </div>
@@ -1324,7 +1324,7 @@ export default function ProjectAssistant({ openRequest = 0 }) {
         aria-expanded={isOpen}
         aria-label={isOpen ? "Fechar Nexo" : "Conversar com o Nexo"}
       >
-        <NexoBotAvatar large state="idle" />
+        <NexoBotAvatar large state={agentState} active={agentState !== "idle"} />
         <span className="assistant-launch-copy"><strong>Nexo</strong><small>Seu parceiro de ideias</small></span>
         {isOpen ? <X size={15} /> : <ArrowUpRight size={15} />}
       </button>

@@ -94,18 +94,19 @@ export default function Projects() {
   ];
 
   return (
-    <main className="projects-page animate-in">
-      <section className="digital-projects-section defer-render">
+    <main className="projects-page page-enter">
+      <section className="digital-projects-section">
         <div className="projects-header" data-reveal>
-          <span className="projects-subtitle">Produtos digitais</span>
-          <h1 className="projects-title">Sites, interfaces e sistemas em construção</h1>
+          <span className="projects-subtitle">Portfólio</span>
+          <h1 className="projects-title">Ideias que ganharam <em>forma.</em></h1>
           <p className="projects-desc">
             O Núcleo Digital começa pelo produto: páginas, sistemas e interfaces pensadas para
             negócios reais, processos mais claros e experiências que podem evoluir com o tempo.
           </p>
         </div>
 
-        <div className="digital-grid">
+        <div className="project-jumps"><a href="#digital">Produtos digitais</a><a href="#fisicos">Prototipagem física</a></div>
+        <div className="digital-grid" id="digital">
           {digitalItems.map((item, index) => (
             <Link
               key={item.id}
@@ -136,7 +137,7 @@ export default function Projects() {
         <span>Prototipagem física</span>
       </div>
 
-      <section className="showcase-3d-section defer-render">
+      <section className="showcase-3d-section" id="fisicos">
         <div className="projects-header" data-reveal>
           <h2 className="projects-title">Prototipagem & Peças Físicas</h2>
           <p className="projects-desc">

@@ -1,147 +1,66 @@
+import { ArrowUpRight, Download, Network, Braces, Workflow, Bot } from "lucide-react";
+import { Link } from "react-router-dom";
 import "../components/About/About.css";
+
+const competencies = [
+  { icon: <Network size={31} strokeWidth={1.45} />, title: "Integração de sistemas", text: "Integrações entre aplicações, APIs e ambientes corporativos, com atenção a mapeamento, segurança e rastreabilidade.", tools: "SAP CPI · Integration Suite · REST / SOAP" },
+  { icon: <Braces size={31} strokeWidth={1.45} />, title: "Produtos e interfaces web", text: "Sites institucionais, dashboards e sistemas internos pensados para uso real, com clareza e responsividade.", tools: "React · JavaScript · APIs · UX" },
+  { icon: <Workflow size={31} strokeWidth={1.45} />, title: "Processos e arquitetura", text: "Do entendimento da necessidade ao fluxo técnico, com validações, regras e tratamento de casos reais.", tools: "Mapeamento · Git · Observabilidade" },
+  { icon: <Bot size={31} strokeWidth={1.45} />, title: "IA e automação", text: "Assistentes e automações para atendimento, triagem e experiências digitais, incluindo o Nexo.", tools: "Gemini · Assistentes · Automação" },
+];
+const experiences = [
+  { period: "2025 — Presente", role: "Consultor de Integração SAP", company: "Consultoria SAP", detail: "SAP CPI, integrações e automação de processos." },
+  { period: "2024 — 2025", role: "Analista Comercial JR", company: "Confiantec", detail: "Otimização de fluxos internos com ERP e SAP Ariba." },
+  { period: "2020 — 2024", role: "Assistente de Operações / Processos", company: "Casa Carvalho ME", detail: "Rotinas operacionais, notas fiscais eletrônicas e monitoramento." },
+];
 
 export default function About() {
   return (
-    <section className="about-page">
-      <div className="about-container" data-reveal>
-        <div className="about-image-side">
-          <div className="image-scanner">
-            <div className="scan-line"></div>
-            <img
-              src="/imagens/eu.jpg"
-              alt="José Carvalho"
-              className="profile-img"
-              decoding="async"
-            />
-            <div className="image-overlay-dark"></div>
-            <div className="corner-decor top-left"></div>
-            <div className="corner-decor bottom-right"></div>
-            <div className="tech-specs">
-              <span>Integração SAP</span>
-              <span>Produtos digitais</span>
-            </div>
-          </div>
-        </div>
-
+    <main className="about-page page-enter">
+      <section className="about-intro">
         <div className="about-text-side">
-          <div className="status-badge">
-            <span className="pulse-mini"></span>
-            Núcleo Digital
-          </div>
-
-          <h1 className="about-title">
-            José <span>Carvalho</span>
-          </h1>
-          <h2 className="about-role">Integração SAP, interfaces web e produtos digitais</h2>
-
-          <div className="about-description">
-            <p>
-              O Núcleo Digital reúne meus projetos de interface, sistemas internos, landing
-              pages e experiências digitais. É um espaço para mostrar como penso produto,
-              processo e apresentação visual.
-            </p>
-            <p>
-              Minha base vem da integração SAP, APIs e fluxos entre sistemas. Esse repertório
-              ajuda a desenhar soluções com mais clareza, organização e atenção ao caminho que
-              a informação percorre.
-            </p>
-          </div>
-
-          <a className="site-button btn-secondary about-resume" href="/Curriculo Jose Carvalho - 2026.pdf" download>Baixar currículo</a>
-
-          <div className="tech-dna-section">
-            <h4 className="section-subtitle">Principais frentes</h4>
-            <div className="dna-grid">
-              <div className="dna-bar">
-                <div className="dna-label">Integrações e APIs</div>
-                <div className="bar-bg">
-                  <div className="bar-fill" style={{ width: "95%" }}></div>
-                </div>
-              </div>
-              <div className="dna-bar">
-                <div className="dna-label">Sistemas internos</div>
-                <div className="bar-bg">
-                  <div className="bar-fill" style={{ width: "90%" }}></div>
-                </div>
-              </div>
-              <div className="dna-bar">
-                <div className="dna-label">Interfaces web</div>
-                <div className="bar-bg">
-                  <div className="bar-fill" style={{ width: "85%" }}></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="about-extras">
-            <div className="extra-card">
-              <span className="extra-label">Foco: </span>
-              <span className="extra-value">produtos digitais, processos e presença web</span>
-            </div>
-            <div className="extra-card social-link">
-              <span className="extra-label">Contato: </span>
-              <a
-                href="https://www.linkedin.com/in/jos%C3%A9-henrique-carvalho-6b1599372/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                LinkedIn
-              </a>
-            </div>
+          <p className="about-kicker">Sobre o Núcleo Digital</p>
+          <h1>Design conectado<br />à <em>engenharia.</em></h1>
+          <p className="about-lead">Sou José Carvalho. Trabalho com integração SAP, desenvolvimento de interfaces e produtos digitais, conectando processos, tecnologia e experiência.</p>
+          <div className="about-actions">
+            <a className="site-button btn-primary" href="/Curriculo Jose Carvalho - 2026.pdf" download>Baixar currículo <Download size={16} /></a>
+            <a className="about-link" href="https://www.linkedin.com/in/jos%C3%A9-henrique-carvalho-6b1599372/" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={17} /></a>
           </div>
         </div>
-      </div>
-
-      <div className="about-eco-section defer-render" data-reveal>
-        <div className="eco-card">
-          <div className="eco-card-image">
-            <img
-              src="/imagens/litoral-norte.jpg"
-              alt="Resgate de baleia no litoral norte"
-              className="eco-img-element"
-              loading="lazy"
-              decoding="async"
-            />
-            <div className="eco-image-overlay"></div>
-            <span className="eco-badge">Impacto ambiental</span>
-          </div>
-
-          <div className="eco-card-content">
-            <h2>Projetos 3D com apoio ao Instituto Argonauta</h2>
-            <p>
-              A prototipagem 3D continua como uma frente física do Núcleo Digital: peças sob
-              demanda, testes de formato, acessórios e soluções funcionais. Nessa área, cada
-              projeto também carrega uma responsabilidade ambiental.
-            </p>
-            <p>
-              Parte dos lucros de projetos 3D do Núcleo Digital é destinada ao Instituto
-              Argonauta, instituição do litoral norte que atua no resgate e na conservação da
-              vida marinha. A escolha de materiais como PLA e PETG reciclável também entra
-              nessa lógica: produzir melhor, desperdiçar menos e apoiar uma causa próxima.
-            </p>
-
-            <div className="eco-stats">
-              <div className="stat-item">
-                <span className="stat-value">3D</span>
-                <span className="stat-label">Projetos com doação</span>
-              </div>
-              <div className="stat-item">
-                <span className="stat-value">Argonauta</span>
-                <span className="stat-label">Conservação marinha</span>
-              </div>
-            </div>
-
-            <a
-              href="https://institutoargonauta.org/new/"
-              target="_blank"
-              rel="noreferrer"
-              className="eco-btn"
-            >
-              Conhecer Instituto Argonauta
-            </a>
-          </div>
+        <figure className="about-portrait">
+          <div className="portrait-frame"><img src="/imagens/eu.jpg" alt="José Carvalho" decoding="async" /></div>
+          <figcaption><strong>José Carvalho</strong><span>Integração SAP · Produtos digitais</span></figcaption>
+        </figure>
+      </section>
+      <section className="about-expertise" aria-labelledby="expertise-title">
+        <div className="about-section-head" data-reveal><h2 id="expertise-title">O que conecta meu trabalho<span>.</span></h2><p>Uma base técnica que vai do fluxo de informação à interface que as pessoas usam.</p></div>
+        <div>
+          {competencies.map(({ icon, title, text, tools }) => (
+            <article className="expertise-row" key={title} data-reveal>
+              {icon}
+              <h3>{title}</h3>
+              <div><p>{text}</p><small>{tools}</small></div>
+            </article>
+          ))}
         </div>
-      </div>
-    </section>
+      </section>
+      <section className="about-journey" aria-labelledby="journey-title">
+        <div className="about-section-head" data-reveal><h2 id="journey-title">Trajetória<span>.</span></h2><p>Experiência em operações, processos e integração corporativa.</p></div>
+        <ol className="journey-list">
+          {experiences.map(({period, role, company, detail}) => (
+            <li key={period} data-reveal><span className="journey-period">{period}</span><div><h3>{role}</h3><p>{company} · {detail}</p></div></li>
+          ))}
+        </ol>
+      </section>
+      <section className="about-eco-section" data-reveal>
+        <div className="eco-card-image"><img src="/imagens/litoral-norte.jpg" alt="Resgate de baleia no litoral norte" loading="lazy" decoding="async" /></div>
+        <div className="eco-card-content"><p className="about-kicker">Impacto ambiental</p><h2>Da prototipagem à preservação.</h2>
+          <p>Parte dos lucros de projetos 3D do Núcleo Digital é destinada ao Instituto Argonauta, que atua no resgate e na conservação da vida marinha no litoral norte.</p>
+          <p>A escolha de materiais como PLA e PETG reciclável faz parte do compromisso com a redução de desperdício.</p>
+          <a className="about-link" href="https://institutoargonauta.org/new/" target="_blank" rel="noreferrer">Conhecer Instituto Argonauta <ArrowUpRight size={17} /></a>
+        </div>
+      </section>
+      <Link className="about-cta" to="/contato" data-reveal><span>Vamos construir algo juntos?</span><ArrowUpRight size={34} /></Link>
+    </main>
   );
 }

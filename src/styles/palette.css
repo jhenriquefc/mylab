@@ -1,13 +1,15 @@
 :root {
   color-scheme: dark;
-  --base: #171a1c;
+  --base: #141718;
   --ink: #f2f1ed;
   --muted: #b6b9bb;
   --soft: #24282a;
   --line: #393d3f;
   --accent: #a3b4ee;
   --on-accent: #171a1c;
-  --graphic: #839296;
+  --graphic: #78898e;
+  --gear-inner: #202729;
+  --gear-outer: #323b3e;
   --grid: #303638;
   --brand-mint: var(--accent);
   --brand-mint-rgb: 163, 180, 238;
@@ -27,7 +29,9 @@
   --line: #d9dcd5;
   --accent: #3d58a5;
   --on-accent: #fff;
-  --graphic: #7a8586;
+  --graphic: #879596;
+  --gear-inner: #e0e3de;
+  --gear-outer: #f5f5ee;
   --grid: #dedfd9;
   --brand-mint-rgb: 61, 88, 165;
   --brand-teal-rgb: 61, 88, 165;
